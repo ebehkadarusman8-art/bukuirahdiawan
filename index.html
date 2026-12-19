@@ -1,1 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plagiarisme — E-Book Ira Rahdiawan</title>
 
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0F1C36;
+      --navy-2: #162647;
+      --gold: #C9A24D;
+      --cream: #F7F5F0;
+      --ink: #222831;
+      --border: #E5DEC9;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.85;
+    }
+
+    /* Cover Full-Bleed ala E-Book Akademik */
+    .book-cover {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--navy-2) 0%, var(--navy) 72%);
+      color: #F4F6FA;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cover-frame {
+      width: 100%;
+      max-width: 1120px;
+      min-height: calc(100vh - 4rem);
+      border: 1px solid rgba(201, 162, 77, 0.45);
+      padding: 3.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .cover-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 250, 0.78);
+    }
+
+    .cover-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7vw, 5.4rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .cover-rule {
+      width: 64px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.75rem auto;
+    }
+
+    .cover-subtitle {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(244, 246, 250, 0.86);
+      font-weight: 400;
+    }
+
+    .cover-author {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .cover-meta {
+      font-size: 0.75rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(201, 162, 77, 0.9);
+      margin-top: 0.4rem;
+    }
+
+    /* Sticky Bar setelah Cover */
+    .book-nav {
+      background: rgba(15, 28, 54, 0.97);
+      border-bottom: 1px solid rgba(201, 162, 77, 0.35);
+    }
+    .book-nav .navbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.12em;
+      color: var(--gold) !important;
+      font-weight: 700;
+    }
+    .book-nav .nav-link { color: #E6EAF2 !important; font-size: 0.88rem; }
+    .book-nav .nav-link:hover { color: var(--gold) !important; }
+
+    .toc-box, .chapter-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .toc-box { position: sticky; top: 5rem; padding: 1.4rem; }
+    .toc-box a {
+      display: block;
+      color: #4B5563;
+      text-decoration: none;
+      padding: 0.4rem 0.65rem;
+      border-left: 2px solid transparent;
+      font-size: 0.9rem;
+    }
+    .toc-box a:hover {
+      color: var(--navy);
+      border-left-color: var(--gold);
+      background: var(--cream);
+    }
+
+    .chapter-box { padding: 2.5rem; margin-bottom: 2rem; scroll-margin-top: 5rem; }
+    .chapter-box h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--navy);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+    }
+    .cite-box {
+      background: #F3F5F9;
+      border-left: 3px solid var(--navy);
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      margin-top: 1.25rem;
+    }
+    .bib-item { padding-left: 2rem; text-indent: -2rem; margin-bottom: 0.75rem; font-size: 0.94rem; }
+
+    footer.book-footer {
+      background: var(--navy);
+      color: #DCE2EC;
+      border-top: 3px solid var(--gold);
+      padding: 2.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER -->
+  <header class="book-cover">
+    <div class="cover-frame">
+      <div class="cover-kicker">E-Book Edukasi dan Referensi Akademik</div>
+
+      <div>
+        <h1 class="cover-title">PLAGIARISME</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-subtitle">
+          Memahami, Mencegah, Mendeteksi, dan Menegakkan Integritas Akademik di Era Digital dan Artificial Intelligence
+        </p>
+      </div>
+
+      <div>
+        <div class="cover-author">Ira Rahdiawan</div>
+        <div class="cover-meta">NIM 2021212026140 &bull; Academic Integrity &bull; Digital Literacy</div>
+        <a href="#bab1" class="btn btn-outline-light btn-sm mt-4 px-4 rounded-0" style="letter-spacing:0.15em; border-color: rgba(201,162,77,0.7); color:#F4F6FA;">
+          MULAI MEMBACA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top book-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#">PLAGIARISME</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBook">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navBook">
+        <ul class="navbar-nav gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#bab1">Bab 1</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bab2">Bab 2</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bab3">Bab 3</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bab4">Bab 4</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bab5">Bab 5</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pustaka">Daftar Pustaka</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="container my-5">
+    <div class="row g-4">
+      <aside class="col-lg-3">
+        <div class="toc-box">
+          <div class="fw-semibold mb-2" style="color: var(--navy);">Daftar Isi</div>
+          <a href="#bab1">Bab 1. Hakikat Plagiarisme</a>
+          <a href="#bab2">Bab 2. Anatomi Plagiarisme</a>
+          <a href="#bab3">Bab 3. Kutipan &amp; Parafrasa</a>
+          <a href="#bab4">Bab 4. AI &amp; Etika Kepenulisan</a>
+          <a href="#bab5">Bab 5. Ekosistem Ilmiah</a>
+          <a href="#pustaka">Daftar Pustaka (APA)</a>
+        </div>
+      </aside>
+
+      <section class="col-lg-9">
+        <article id="bab1" class="chapter-box">
+          <h2>Bab 1: Hakikat Plagiarisme dan Integritas Akademik</h2>
+          <p>Plagiarisme mencakup pengambilan gagasan, data, struktur argumen, kode, maupun visual milik pihak lain yang disajikan seolah-olah berasal dari penulisnya sendiri tanpa atribusi yang memadai (Park, 2003; Fishman, 2009).</p>
+          <p>Integritas akademik bertumpu pada kejujuran, kepercayaan, keadilan, rasa hormat, dan tanggung jawab (International Center for Academic Integrity [ICAI], 2021).</p>
+          <div class="cite-box"><strong>Sitasi siap copas:</strong> Menurut ICAI (2021), integritas akademik menuntut konsistensi antara niat, proses, dan pengakuan sumber.</div>
+        </article>
+
+        <article id="bab2" class="chapter-box">
+          <h2>Bab 2: Anatomi Plagiarisme di Dunia Nyata</h2>
+          <ol>
+            <li><strong>Plagiarisme Langsung:</strong> Menyalin teks identik tanpa tanda kutip dan rujukan.</li>
+            <li><strong>Plagiarisme Mosaik (<em>Patchwriting</em>):</strong> Menggabungkan potongan kalimat dengan mengganti sebagian sinonim namun mempertahankan struktur asal (Howard, 1995).</li>
+            <li><strong>Plagiarisme Gagasan:</strong> Mengambil kerangka teori atau model analisis tanpa menyebut penggagasnya.</li>
+            <li><strong>Swagiat (<em>Text Recycling</em>):</strong> Mendaur ulang karya sendiri yang telah dinilai/dipublikasikan tanpa pengungkapan (COPE, 2019).</li>
+            <li><strong>Plagiarisme Tidak Sengaja:</strong> Lupa mencatat sumber atau keliru menerapkan batas kutipan (Walker, 2010).</li>
+          </ol>
+          <div class="cite-box"><strong>Sitasi siap copas:</strong> Pedoman daur ulang teks menekankan transparansi agar pembaca tidak keliru mengira naskah sepenuhnya baru (COPE, 2019).</div>
+        </article>
+
+        <article id="bab3" class="chapter-box">
+          <h2>Bab 3: Seni Kutipan, Parafrasa, dan Manajemen Referensi</h2>
+          <p>Gunakan kutipan langsung untuk definisi baku, parafrasa bermakna setelah menutup teks sumber, ringkasan proporsional, serta pengelola referensi seperti Zotero atau Mendeley (Creswell &amp; Creswell, 2023).</p>
+          <div class="cite-box"><strong>Sitasi siap copas:</strong> Penulisan tinjauan pustaka yang sehat memadukan sintesis lintas sumber dengan atribusi konsisten (Creswell &amp; Creswell, 2023).</div>
+        </article>
+
+        <article id="bab4" class="chapter-box">
+          <h2>Bab 4: Kecerdasan Buatan (AI) dan Batas Etika Kepenulisan</h2>
+          <p>Ketergantungan pada AI tanpa verifikasi berisiko memunculkan fabrikasi rujukan dan kaburnya kepengarangan (Perkins, 2023). Audit setiap DOI/URL, patuhi kebijakan kampus, dan pertahankan kepemilikan argumen.</p>
+          <div class="cite-box"><strong>Sitasi siap copas:</strong> Integrasi AI generatif di perguruan tinggi menuntut kejelasan pedoman penilaian (Perkins, 2023).</div>
+        </article>
+
+        <article id="bab5" class="chapter-box">
+          <h2>Bab 5: Membangun Ekosistem Ilmiah yang Jujur dan Berkelanjutan</h2>
+          <p>Skor kemiripan hanyalah indikator awal. Ekosistem ilmiah yang sehat dibangun lewat penilaian berbasis proses, literasi informasi sejak dini, dan budaya apresiasi kejujuran (ICAI, 2021; Walker, 2010).</p>
+          <div class="cite-box"><strong>Sitasi siap copas:</strong> Pendekatan edukatif berbasis bimbingan proses lebih berkelanjutan dibanding pendekatan represif semata (ICAI, 2021; Walker, 2010).</div>
+        </article>
+
+        <article id="pustaka" class="chapter-box">
+          <h2>Daftar Pustaka (Gaya APA)</h2>
+          <p class="bib-item">Committee on Publication Ethics. (2019). <em>Text recycling guidelines for editors</em>. COPE.</p>
+          <p class="bib-item">Creswell, J. W., &amp; Creswell, J. D. (2023). <em>Research design: Qualitative, quantitative, and mixed methods approaches</em> (6th ed.). SAGE Publications.</p>
+          <p class="bib-item">Fishman, T. (2009). “We know it when we see it” is not good enough: Toward a standard definition of plagiarism. <em>Proceedings of the 4th Asia Pacific Conference on Educational Integrity</em>.</p>
+          <p class="bib-item">Howard, R. M. (1995). Plagiarisms, authorships, and the act of writing. <em>College English</em>, 57(7), 788–806.</p>
+          <p class="bib-item">International Center for Academic Integrity. (2021). <em>The fundamental values of academic integrity</em> (3rd ed.). ICAI.</p>
+          <p class="bib-item">Park, C. (2003). In other (people’s) words: Plagiarism by university students—literature and lessons. <em>Assessment &amp; Evaluation in Higher Education</em>, 28(5), 471–488.</p>
+          <p class="bib-item">Perkins, M. (2023). Academic integrity considerations of AI large language models in the post-pandemic era: ChatGPT and beyond. <em>Journal of University Teaching and Learning Practice</em>, 20(2).</p>
+          <p class="bib-item">Walker, J. (2010). Measuring plagiarism: Researching what students do, not just what they know. <em>Studies in Higher Education</em>, 35(1), 41–59.</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="book-footer text-center">
+    <div class="container">
+      <div class="fw-semibold text-white">Ira Rahdiawan</div>
+      <div class="small" style="color: var(--gold);">NIM: 2021212026140 &bull; ITB Visi Nusantara Bogor — Kampus Cileungsi</div>
+      <div class="small opacity-75 mt-2">E-Book Plagiarisme &bull; Academic Integrity &bull; Digital Literacy</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
